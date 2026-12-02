@@ -1,0 +1,501 @@
+@font-face {
+    font-family: 'Winkle';
+    src: url('../fonts/Winkle-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 100%;
+}
+
+body {
+    margin: 0;
+    background-color: #5E7396;
+    color: #15333D;
+    font-family: 'Winkle', sans-serif;
+    line-height: 1.35;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+}
+
+/* header and navigation */
+
+.site-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 4%;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.brand img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.brand h1 {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: 2rem;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px #15333D;
+}
+
+.main-nav {
+    width: 100%;
+}
+
+.main-nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.main-nav a {
+    color: #FFFFFF;
+    font-size: 1.5rem;
+    text-decoration: none;
+    padding: 4px 2px;
+    transition: color 0.3s ease;
+}
+
+.main-nav a:hover,
+.main-nav a:focus,
+.main-nav a[aria-current="page"] {
+    color: #15333D;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* main content */
+
+main {
+    width: 94%;
+    margin: 0 auto;
+    flex: 1;
+}
+
+/* home page welcome section */
+
+.welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    margin-top: 16px;
+    margin-bottom: 54px;
+}
+
+.welcome-text {
+    order: -1;
+    width: 100%;
+    color: #FFFFFF;
+    font-size: 1.1rem;
+}
+
+.welcome-text p {
+    margin-top: 16px;
+}
+
+.welcome-image {
+    width: 100%;
+    padding: 12px;
+    background-color: #F2D9DC;
+}
+
+.welcome-image img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* page headings */
+
+.page-title {
+    margin-top: 12px;
+    margin-bottom: 32px;
+    color: #15333D;
+    font-size: 1.75rem;
+    text-align: center;
+}
+
+/* recipe gallery */
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 28px;
+    padding-top: 4px;
+    padding-bottom: 34px;
+}
+
+.recipe-card {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+}
+
+.recipe-card a {
+    display: block;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.recipe-card img {
+    width: 65%;
+    max-width: 350px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    object-fit: cover;
+}
+
+.recipe-card h2 {
+    margin-top: 10px;
+    color: #FFFFFF;
+    font-size: 1.5rem;
+}
+
+.recipe-card a:hover h2,
+.recipe-card a:focus h2 {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* back buttons */
+
+.back-link {
+    display: block;
+    width: fit-content;
+    margin: 4px auto;
+    padding: 18px 36px;
+    border-radius: 5px;
+    background-color: #F2D9DC;
+    color: #824D5D;
+    font-size: 1.4rem;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.back-link:hover,
+.back-link:focus {
+    background-color: #824D5D;
+    color: #FFFFFF;
+}
+
+/* individual recipe pages */
+
+.recipe-detail {
+    padding-top: 4px;
+    padding-bottom: 30px;
+}
+
+.recipe-detail h2 {
+    margin-top: 4px;
+    margin-bottom: 12px;
+    text-align: center;
+    color: #FFFFFF;
+    font-size: 1.6rem;
+}
+
+/* recipe image and ingredients */
+
+.recipe-top {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.recipe-photo {
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+}
+
+.ingredients {
+    flex: 1;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background-color: #FFFFFF;
+    color: #824D5D;
+    font-size: 1.05rem;
+}
+
+.ingredients h3,
+.directions h3 {
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.ingredients ul {
+    padding-left: 18px;
+    columns: 1;
+}
+
+/* recipe directions */
+
+.directions {
+    margin-top: 14px;
+    color: #FFFFFF;
+    font-size: 1.05rem;
+}
+
+.directions ol {
+    padding-left: 22px;
+}
+
+/* recipe page buttons */
+
+.detail-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px;
+}
+
+/* footer */
+
+.site-footer {
+    margin-top: 12px;
+    padding: 13px 10px;
+    background-color: #F2D9DC;
+    color: #824D5D;
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* tablet and desktop layout */
+
+@media (min-width: 1000px) {
+
+    .site-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 4%;
+    }
+
+    .brand img {
+        width: 52px;
+        height: 52px;
+    }
+
+    .brand h1 {
+        font-size: 2rem;
+    }
+
+    .main-nav {
+        width: auto;
+    }
+
+    .main-nav ul {
+        gap: 6vw;
+    }
+
+    .main-nav a {
+        font-size: 1.1rem;
+    }
+
+    .welcome {
+        flex-direction: row;
+        align-items: center;
+        gap: 26px;
+        margin-top: 20px;
+        margin-bottom: 70px;
+    }
+
+    .welcome-image,
+    .welcome-text {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .welcome-text {
+        order: 0;
+        font-size: 1.2rem;
+    }
+
+    .welcome-image {
+        padding: 12px;
+    }
+
+    .recipe-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px 32px;
+    }
+
+    .recipe-card img {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    .recipe-card h2 {
+        margin-top: 14px;
+        font-size: 1.6rem;
+    }
+
+    .page-title {
+        font-size: 2.6rem;
+    }
+
+    /* recipe page: grid so the back button sits bottom right */
+
+    .recipe-detail {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: end;
+    }
+
+    .recipe-detail h2 {
+        grid-column: 1 / -1;
+        margin-bottom: 10px;
+        font-size: 2rem;
+        text-align: left;
+    }
+
+    .recipe-top {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .recipe-photo {
+        width: 22%;
+        max-width: none;
+        flex: 0 0 22%;
+        margin: 0;
+    }
+
+    .ingredients {
+        min-height: 0;
+        padding: 16px 22px;
+        font-size: 1.5rem;
+    }
+
+    .ingredients h3,
+    .directions h3 {
+        font-size: 1.7rem;
+    }
+
+    .ingredients ul {
+        columns: 2;
+        column-gap: 30px;
+    }
+
+    .directions {
+        grid-column: 1;
+        margin-top: 14px;
+        font-size: 1.5rem;
+    }
+
+    .directions h3 {
+        margin-left: 14px;
+    }
+
+    .detail-actions {
+        grid-column: 2;
+        margin: 0;
+    }
+
+    .detail-actions .back-link {
+        margin: 0 0 6px 0;
+        padding: 12px 26px;
+        font-size: 1.7rem;
+    }
+
+    .main-nav a {
+        font-size: 1.6rem;
+    }
+
+    .site-footer {
+        font-size: 1.1rem;
+    }
+
+        .site-header {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .brand h1 {
+        font-size: 2.2rem;
+    }
+
+    .welcome {
+        gap: 28px;
+    }
+
+    .welcome-text {
+        font-size: 1.3rem;
+    }
+}
+
+/* extra large screens: bigger text on wide monitors */
+
+@media (min-width: 1400px) {
+
+    .recipe-detail h2 {
+        font-size: 2.4rem;
+    }
+
+    .recipe-card h2 {
+        font-size: 2rem;
+    }
+
+    .page-title {
+        font-size: 3.2rem;
+    }
+
+    .ingredients,
+    .directions {
+        font-size: 1.8rem;
+    }
+
+    .ingredients h3,
+    .directions h3 {
+        font-size: 2rem;
+    }
+
+    .detail-actions .back-link {
+        font-size: 2rem;
+    }
+
+    .main-nav a {
+        font-size: 1.9rem;
+    }
+}
+
